@@ -211,3 +211,42 @@ function drawOneShape(idName, shape, color, height, width, top, left){
     document.getElementById(idName).style.backgroundColor = color;
     document.getElementById(idName).style.display = "block";
 }
+
+function displayResults(players){
+    var table, i, cell, tr, headercell;
+    document.getElementById("screen2a").style.display = "none";
+    document.getElementById("screen2b").style.display = "none";
+    document.getElementById("screen3").style.display = "block";
+    players.sort(function(a, b){return a.averageTime - b.averageTime});
+    table = document.getElementById("results");
+    tr = document.createElement("tr");
+    headercell = document.createElement("th");
+    headercell.innerHTML = "Rank"; 
+    tr.appendChild(headercell);
+    headercell = document.createElement("th");
+    headercell.innerHTML = "Name"; 
+    tr.appendChild(headercell);
+    headercell = document.createElement("th");
+    headercell.innerHTML = "Best Time"; 
+    tr.appendChild(headercell);
+    headercell = document.createElement("th");
+    headercell.innerHTML = "Average Time"; 
+    tr.appendChild(headercell);
+    table.appendChild(tr);
+    for (i = 0; i < players.length; i = i + 1) {
+        tr = document.createElement("tr");
+        cell = document.createElement("td");
+        cell.innerHTML = i + 1;
+        tr.appendChild(cell);
+        cell = document.createElement("td");
+        cell.innerHTML = players[i].name;
+        tr.appendChild(cell);
+        cell = document.createElement("td");
+        cell.innerHTML = players[i].bestTime.toFixed(3);
+        tr.appendChild(cell);
+        cell = document.createElement("td");
+        cell.innerHTML = players[i].averageTime.toFixed(3);
+        tr.appendChild(cell);
+        table.appendChild(tr);
+    }
+}

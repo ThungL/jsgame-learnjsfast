@@ -104,3 +104,9 @@ function createGame(players, roundsPerPlayer){
         timesClicked++;
     };
 }
+
+function showAsButton(message){
+    document.getElementById("answer").className = "instructionbutton";
+    document.getElementById("answer").style.display = "block";
+    document.getElementById("answer").innerHTML = message;
+}

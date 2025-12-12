@@ -66,9 +66,41 @@ function createGame(players, roundsPerPlayer){
     document.getElementById("answer").onclick = function (){
         switch (status) {
             case "button":
-
+                if (timesClicked === oneSet*numberOfPlayers + 1) {
+                    displayResults(players); //TODO
+                } else {
+                    reactionTime, totalTime, bestTime = 0
+                    document.getElementById("besttime").innerHTML = 0;
+                    document.getElementById("reactiontime").innerHTML = 0;
+                    document.getElementById("averagetime").innerHTML = "-";
+                    removeAllShapes();
+                    var createdTime = createAllShapes();
+                    document.getElementById("answer").className = "shape";
+                    status = "shape";
+                }
+                break;
             case "shape":
-
+                reactionTime = (Date.now() - createdTime) / 1000;
+                totalTime = totalTime + reactionTime;
+                if (reactionTime < bestTime || bestTime === 0) {
+                    bestTime = reactionTime;
+                }
+                document.getElementById("besttime").innerHTML = bestTime.toFixed(3);
+                document.getElementById("reactiontime").innerHTML = reactionTime.toFixed(3);
+                if (timesClicked%oneSet === 0) {
+                    players[playerNumber].setTime(bestTime, totalTime, roundsPerPlayer);
+                    document.getElementById("averagetime").innerHTML = players[playerNumber].averageTime.toFixed(3);
+                    document.getElementById("instruction").innerHTML = "End of Game";
+                    playerNumber++;
+                    status = "button";
+                    removeAllShapes();
+                    showAsButton("Click Here To Continue");
+                } else {
+                    removeAllShapes();
+                    createdTime = createAllShapes();
+                }
+                break;
         }
+        timesClicked++;
     };
 }

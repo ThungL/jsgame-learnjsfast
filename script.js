@@ -67,14 +67,14 @@ function createGame(players, roundsPerPlayer){
         switch (status) {
             case "button":
                 if (timesClicked === oneSet*numberOfPlayers + 1) {
-                    displayResults(players); //TODO
+                    displayResults(players); 
                 } else {
                     reactionTime, totalTime, bestTime = 0
                     document.getElementById("besttime").innerHTML = 0;
                     document.getElementById("reactiontime").innerHTML = 0;
                     document.getElementById("averagetime").innerHTML = "-";
                     removeAllShapes();
-                    var createdTime = createAllShapes();
+                    createdTime = createAllShapes();
                     document.getElementById("answer").className = "shape";
                     status = "shape";
                 }
@@ -90,7 +90,7 @@ function createGame(players, roundsPerPlayer){
                 if (timesClicked%oneSet === 0) {
                     players[playerNumber].setTime(bestTime, totalTime, roundsPerPlayer);
                     document.getElementById("averagetime").innerHTML = players[playerNumber].averageTime.toFixed(3);
-                    document.getElementById("instruction").innerHTML = "End of Game";
+                    document.getElementById("instructions").innerHTML = "End of Game";
                     playerNumber++;
                     status = "button";
                     removeAllShapes();
@@ -109,4 +109,105 @@ function showAsButton(message){
     document.getElementById("answer").className = "instructionbutton";
     document.getElementById("answer").style.display = "block";
     document.getElementById("answer").innerHTML = message;
+}
+
+function removeAllShapes(){
+    document.getElementById("answer").style.display = "none";
+    document.getElementById("shape1").style.display = "none";
+    document.getElementById("shape2").style.display = "none";
+    document.getElementById("shape3").style.display = "none";
+    document.getElementById("shape4").style.display = "none";
+    document.getElementById("shape5").style.display = "none";   
+    document.getElementById("shape6").style.display = "none";
+    document.getElementById("shape7").style.display = "none";
+    document.getElementById("shape8").style.display = "none";   
+    document.getElementById("shape9").style.display = "none";
+    document.getElementById("shape10").style.display = "none";
+}
+
+function createAllShapes(){
+    var i, createdTime, answerIndex, answerColor, width, height, top, left, shape, color, idName, maxWidth, maxHeight;
+    maxWidth = document.getElementById("screen2b").clientWidth * 0.2;
+    maxHeight = document.getElementById("screen2b").clientHeight * 0.5;
+    answerIndex = Math.floor(Math.random() * 10) + 1;
+    answerColor = getColor();
+    for (i = 1; i <= 10; i = i + 1) { 
+        if (Math.random() > 0.3 || i === (answerIndex)) {
+            shape = getShape();
+            width = getShapeWidth(maxWidth);
+            height = getShapeHeight(maxHeight);
+            if (shape === "circle" || shape === "square") {
+                height = Math.min(width, height);
+                width = height;
+            }
+            if (i === answerIndex) {
+                left = getShapeLeft(answerIndex, maxWidth, width);
+                top = getShapeTop(answerIndex, maxHeight, height);
+                drawOneShape("answer", shape, answerColor, height, width, top, left);
+                document.getElementById("instructions").innerHTML = answerColor + "<BR>" + shape;
+                document.getElementById("answer").innerHTML = "";
+                createdTime = Date.now();
+            } else {
+                left = getShapeLeft(i, maxWidth, width);
+                top = getShapeTop(i, maxHeight, height);
+                do {color = getColor();} while (color === answerColor);
+                var idName = "shape" + i;
+                drawOneShape(idName, shape, color, height, width, top, left);
+            }
+        }
+    }
+    return createdTime;
+}
+
+function getShape(){
+    var shapes = ["square", "circle", "rect", "oval"];
+    var i = Math.floor(Math.random() * shapes.length);
+    return shapes[i];
+}
+
+function getColor(){
+    var colors = ["Green", "Blue", "Red", "Orange", "Pink", "Yellow", "Purple", "Black", "Gray", "Cyan"];
+    var i = Math.floor(Math.random() * colors.length);
+    return colors[i];
+}
+
+function getShapeWidth(maxWidth){
+    width = Math.max(20, Math.floor(Math.random() * (maxWidth + 1)))
+    return width;
+}
+
+function getShapeHeight(maxHeight){
+    height = Math.max(20, Math.floor(Math.random() * (maxHeight + 1)))
+    return height;
+}
+
+function getShapeLeft(index, maxWidth, width){
+    if (index > 5){
+        index = index - 5;
+    }
+    return (Math.floor(Math.random() * (maxWidth - width + 1)) + ((index - 1) * maxWidth));
+}
+
+function getShapeTop(index, maxHeight, height){
+    if (index <= 5){
+        return (Math.floor(Math.random() * (maxHeight - height + 1)));
+    } else if (index > 5) {
+        return (Math.floor(Math.random() * (maxHeight - height + 1)) + maxHeight);
+    }
+}
+
+function drawOneShape(idName, shape, color, height, width, top, left){
+    if (shape === "circle"){
+        document.getElementById(idName).style.borderRadius = 0.5 * width + "px";
+    } else if (shape === "oval"){
+        document.getElementById(idName).style.borderRadius = 0.5 * width + "px / " + 0.5 * height + "px";
+    } else {
+        document.getElementById(idName).style.borderRadius = "0px";
+    }
+    document.getElementById(idName).style.top = top + "px";
+    document.getElementById(idName).style.left = left + "px";
+    document.getElementById(idName).style.height = height + "px";
+    document.getElementById(idName).style.width = width + "px";
+    document.getElementById(idName).style.backgroundColor = color;
+    document.getElementById(idName).style.display = "block";
 }
